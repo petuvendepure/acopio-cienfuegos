@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Noticias - Acopio Cienfuegos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+            <li class="breadcrumb-item active">Noticias</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Últimas Noticias</h1>
+        {% if user.is_authenticated and user.is_admin or user.is_comunicador %}
+        <a href="{% url 'news_manage' %}" class="btn btn-primary">
+            <i class="bi bi-gear"></i> Gestionar Noticias
+        </a>
+        {% endif %}
+    </div>
+
+    {% if news_list %}
+    <div class="row">
+        {% for news in news_list %}
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 news-card">
+                {% if news.image %}
+                <img src="{{ news.image.url }}" class="card-img-top" alt="{{ news.title }}" style="height: 250px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h3 class="card-title">{{ news.title }}</h3>
+                    <p class="card-text">{{ news.content|truncatewords:30 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar"></i> {{ news.published_date|date:"d M Y" }}
+                        </small>
+                        <small class="text-muted">
+                            <i class="bi bi-person"></i> {{ news.author.username }}
+                        </small>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'news_detail' news.id %}" class="btn btn-primary w-100">Leer más</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+        <i class="bi bi-info-circle" style="font-size: 2rem;"></i>
+        <h4>No hay noticias disponibles</h4>
+        <p>No se han publicado noticias aún.</p>
+        {% if user.is_authenticated and user.is_admin or user.is_comunicador %}
+        <a href="{% url 'news_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Crear primera noticia
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.news-card {
+    transition: transform 0.2s ease-in-out;
+}
+.news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}

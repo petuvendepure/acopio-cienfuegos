@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Productos - Acopio Cienfuegos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+            <li class="breadcrumb-item active">Productos</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Filtros</h5>
+                </div>
+                <div class="card-body">
+                    <form method="get">
+                        <div class="mb-3">
+                            <label class="form-label">Categorías</label>
+                            <select name="category" class="form-select" onchange="this.form.submit()">
+                                <option value="">Todas las categorías</option>
+                                {% for category in categories %}
+                                <option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ category.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Aplicar Filtros</button>
+                        <a href="{% url 'product_list' %}" class="btn btn-outline-secondary w-100 mt-2">Limpiar Filtros</a>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Estadísticas</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-1">Total productos: <strong>{{ products.count }}</strong></p>
+                    <p class="mb-1">Categorías: <strong>{{ categories.count }}</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>Catálogo de Productos</h1>
+                <span class="badge bg-primary">{{ products.count }} productos</span>
+            </div>
+
+            {% if products %}
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 product-card">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                        </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                {{ product.name }}
+                                {% if product.is_main %}
+                                <span class="badge bg-warning">⭐ Principal</span>
+                                {% endif %}
+                            </h5>
+                            <p class="card-text">{{ product.description|truncatewords:15 }}</p>
+                            <div class="mb-2">
+                                <span class="badge bg-secondary">{{ product.category.name|default:"Sin categoría" }}</span>
+                                <span class="badge bg-info">{{ product.branch.name }}</span>
+                            </div>
+                            <h4 class="text-primary">${{ product.price }}</h4>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">Ver detalles</a>
+                                <a href="{% url 'branch_detail' product.branch.id %}" class="btn btn-outline-secondary">
+                                    Ver sucursal
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info text-center">
+                <i class="bi bi-info-circle" style="font-size: 2rem;"></i>
+                <h4>No hay productos disponibles</h4>
+                <p>No se encontraron productos con los filtros seleccionados.</p>
+                <a href="{% url 'product_list' %}" class="btn btn-primary">Ver todos los productos</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.product-card {
+    transition: transform 0.2s ease-in-out;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}

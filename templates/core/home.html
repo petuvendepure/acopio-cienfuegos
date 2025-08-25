@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Acopio Cienfuegos{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section bg-primary text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-4">Bienvenido a Acopio Cienfuegos</h1>
+        <p class="lead">Líderes en servicios de acopio y distribución en la región</p>
+        <a href="{% url 'services' %}" class="btn btn-light btn-lg mt-3">Nuestros Servicios</a>
+    </div>
+</div>
+
+<!-- Featured Products -->
+<div class="container py-5">
+    <h2 class="text-center mb-4">Productos Destacados</h2>
+    <div class="row">
+        {% for product in main_products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+                    <p class="card-text"><strong>Precio: ${{ product.price }}</strong></p>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Disponible en: {{ product.branch.name }}</small>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                No hay productos destacados disponibles en este momento.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Latest News -->
+<div class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Últimas Noticias</h2>
+        <div class="row">
+            {% for news in latest_news %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="{{ news.image.url }}" class="card-img-top news-img" alt="{{ news.title }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ news.title }}</h5>
+                        <p class="card-text">{{ news.content|truncatewords:30 }}</p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Publicado el: {{ news.published_date|date:"d M Y" }}
+                            </small>
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{% url 'news_detail' news.id %}" class="btn btn-primary">Leer más</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    No hay noticias disponibles en este momento.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Branches Preview -->
+<div class="container py-5">
+    <h2 class="text-center mb-4">Nuestras Sucursales</h2>
+    <div class="row">
+        {% for branch in branches %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ branch.name }}</h5>
+                    <p class="card-text">
+                        <strong>Dirección:</strong> {{ branch.address }}<br>
+                        <strong>Teléfono:</strong> {{ branch.phone }}<br>
+                        <strong>Horario:</strong> {{ branch.schedule }}
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'branch_detail' branch.id %}" class="btn btn-outline-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                No hay sucursales disponibles en este momento.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'branch_list' %}" class="btn btn-primary">Ver todas las sucursales</a>
+    </div>
+</div>
+{% endblock %}

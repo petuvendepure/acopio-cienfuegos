@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Servicios - Acopio Cienfuegos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Nuestros Servicios</h1>
+    
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">Acopio de Productos</h3>
+                    <p class="card-text">
+                        Servicio especializado en la recolección, almacenamiento y conservación de productos 
+                        agrícolas y bienes de consumo. Garantizamos las mejores condiciones para mantener 
+                        la calidad de los productos.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">Distribución</h3>
+                    <p class="card-text">
+                        Red de distribución eficiente que conecta a productores con puntos de venta y 
+                        consumidores finales. Cubrimos toda la región de Cienfuegos y áreas aledañas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">Almacenamiento</h3>
+                    <p class="card-text">
+                        Instalaciones modernas y seguras para el almacenamiento de productos, con 
+                        control de temperatura y humedad para diferentes tipos de mercancías.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">Logística</h3>
+                    <p class="card-text">
+                        Servicios logísticos completos que incluyen transporte, manejo de inventario 
+                        y gestión de pedidos para optimizar la cadena de suministro.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">Apoyo a MIPYMES</h3>
+                    <p class="card-text">
+                        Programas especiales de apoyo a micro, pequeñas y medianas empresas locales, 
+                        facilitando su acceso a mercados y mejorando su competitividad.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title">Comercialización</h3>
+                    <p class="card-text">
+                        Servicios de comercialización que ayudan a los productores a colocar sus 
+                        productos en el mercado en condiciones ventajosas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-body text-center">
+            <h3>¿Necesita más información sobre nuestros servicios?</h3>
+            <p class="card-text">
+                Contáctenos para conocer cómo podemos ayudarle a optimizar su cadena de suministro 
+                y mejorar su negocio.
+            </p>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Contactar Ahora</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

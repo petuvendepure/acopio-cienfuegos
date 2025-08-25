@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ news.title }} - Acopio Cienfuegos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'news_list' %}">Noticias</a></li>
+            <li class="breadcrumb-item active">{{ news.title|truncatewords:5 }}</li>
+        </ol>
+    </nav>
+
+    <article>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                {% if news.image %}
+                <img src="{{ news.image.url }}" class="img-fluid rounded mb-4" alt="{{ news.title }}" style="width: 100%; height: 400px; object-fit: cover;">
+                {% endif %}
+
+                <header class="mb-4">
+                    <h1 class="display-5">{{ news.title }}</h1>
+                    
+                    <div class="d-flex justify-content-between align-items-center text-muted mb-3">
+                        <div>
+                            <i class="bi bi-calendar"></i>
+                            Publicado el: {{ news.published_date|date:"d M Y" }}
+                        </div>
+                        <div>
+                            <i class="bi bi-person"></i>
+                            Por: {{ news.author.get_full_name|default:news.author.username }}
+                        </div>
+                    </div>
+
+                    {% if not news.is_published %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Esta noticia no está publicada y solo es visible para administradores.
+                    </div>
+                    {% endif %}
+                </header>
+
+                <div class="news-content">
+                    {{ news.content|linebreaks }}
+                </div>
+
+                <footer class="mt-5 pt-4 border-top">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <small class="text-muted">
+                                <i class="bi bi-clock"></i>
+                                Última actualización: {{ news.updated_date|date:"d M Y H:i" }}
+                            </small>
+                        </div>
+                        <div>
+                            {% if user.is_authenticated and user.is_admin or user.is_comunicador %}
+                            <a href="/admin/news/news/{{ news.id }}/change/" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i> Editar
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </article>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Otras noticias recientes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for recent_news in news_list|slice:":3" %}
+                        {% if recent_news.id != news.id %}
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                {% if recent_news.image %}
+                                <img src="{{ recent_news.image.url }}" class="card-img-top" alt="{{ recent_news.title }}" style="height: 150px; object-fit: cover;">
+                                {% endif %}
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ recent_news.title|truncatewords:6 }}</h6>
+                                    <p class="card-text small">{{ recent_news.content|truncatewords:10 }}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{% url 'news_detail' recent_news.id %}" class="btn btn-sm btn-outline-primary w-100">
+                                        Leer más
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% empty %}
+                        <div class="col-12">
+                            <p class="text-muted">No hay otras noticias disponibles.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.news-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+.news-content p {
+    margin-bottom: 1.5rem;
+}
+</style>
+{% endblock %}

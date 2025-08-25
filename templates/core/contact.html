@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacto - Acopio Cienfuegos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Contacto</h1>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">Información de Contacto</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Oficina Principal</h4>
+                            <p>
+                                <i class="bi bi-geo-alt"></i> Calle Principal #123, Cienfuegos<br>
+                                <i class="bi bi-telephone"></i> +53 123 456 789<br>
+                                <i class="bi bi-envelope"></i> info@acopiocienfuegos.cu
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Horario de Atención</h4>
+                            <p>
+                                <i class="bi bi-clock"></i> Lunes a Viernes: 8:00 AM - 5:00 PM<br>
+                                <i class="bi bi-clock"></i> Sábados: 8:00 AM - 12:00 PM<br>
+                                <i class="bi bi-clock"></i> Domingos: Cerrado
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title">Envíenos un Mensaje</h2>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Asunto</label>
+                            <input type="text" class="form-control" id="subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h2 class="card-title">Ubicación</h2>
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <!-- Aquí puedes agregar un mapa de Google Maps o OpenStreetMap -->
+                        <div class="embed-responsive-item bg-light d-flex align-items-center justify-content-center">
+                            <p class="text-muted">Mapa de ubicación de Acopio Cienfuegos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Sucursales - Acopio Cienfuegos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Nuestras Sucursales</h1>
+    
+    <h2 class="mb-3">Sucursales Principales</h2>
+    <div class="row">
+        {% for branch in branches %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ branch.name }}</h5>
+                    <p class="card-text">
+                        <strong>Dirección:</strong> {{ branch.address }}<br>
+                        <strong>Teléfono:</strong> {{ branch.phone }}<br>
+                        <strong>Horario:</strong> {{ branch.schedule }}<br>
+                        <strong>Productos:</strong> {{ branch.get_products_count }}<br>
+                        {% if branch.get_main_product %}
+                        <span class="badge bg-success">Tiene producto principal</span>
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'branch_detail' branch.id %}" class="btn btn-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">No hay sucursales disponibles.</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2 class="mb-3 mt-5">MIPYMES Asociadas</h2>
+    <div class="row">
+        {% for mipyme in mipymes %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ mipyme.name }} <span class="badge bg-warning">MIPYME</span></h5>
+                    <p class="card-text">
+                        <strong>Dirección:</strong> {{ mipyme.address }}<br>
+                        <strong>Teléfono:</strong> {{ mipyme.phone }}<br>
+                        <strong>Productos:</strong> {{ mipyme.get_products_count }}<br>
+                        {% if mipyme.get_main_product %}
+                        <span class="badge bg-success">Tiene producto principal</span>
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'branch_detail' mipyme.id %}" class="btn btn-primary">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">No hay MIPYMES disponibles.</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
